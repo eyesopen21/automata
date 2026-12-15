@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Autómata",
+  "version": "1.4.0",
+  "description": "Elegí tus cursos y dejá al autómata revisando cupos de fondo. Te avisa o intenta matricularte cuando se libera uno.",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://tec-appsext.itcr.ac.cr/*"
+      ],
+      "resources": [
+        "sounds/aviso.wav",
+        "assets/types-litsNj31.js",
+        "assets/index.ts-DK5gSu-K.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ],
+  "permissions": [
+    "storage",
+    "notifications",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://tec-appsext.itcr.ac.cr/*"
+  ],
+  "icons": {
+    "128": "icons/automata.png"
+  },
+  "action": {
+    "default_title": "Autómata"
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/index.ts-loader-5j3_NPWe.js"
+      ],
+      "matches": [
+        "https://tec-appsext.itcr.ac.cr/Matricula/frmMatricula.aspx*"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

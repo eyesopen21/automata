@@ -1,0 +1,606 @@
+@import "tailwindcss";
+/* Estilo del portal de matrícula: azul institucional, Helvetica,
+   fondo blanco, líneas grises finas. Un solo color de acento (azul);
+   verde y rojo solo para estados. */
+:root {
+  --azul: #004379;
+  --azul-txt: #004d79;
+  --celeste: #ccd9e4;
+  --celeste-bg: #f2f6f9;
+  --rojo: #fb6367;
+  --verde: #34c396;
+  --texto: #333;
+  --suave: #6b6b6b;
+  --linea: #dcdcdc;
+}
+body {
+  min-width: 300px;
+  margin: 0;
+  background: #fff;
+  color: var(--texto);
+  font: 13px/1.45 helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light;
+}
+.cuerpo {
+  padding: 14px 20px 14px;
+}
+
+/* Encabezado */
+.enc {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--azul);
+  color: #fff;
+  padding: 10px 20px 0;
+  border-bottom: 4px solid var(--rojo);
+}
+.enc.si {
+  border-bottom-color: var(--verde);
+}
+.enc .top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.enc .top strong {
+  font-size: 18px;
+}
+.enc .top span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.divCitas {
+  position: relative;
+  width: 240px;
+  height: 24px;
+  margin: 8px auto 0;
+  background: var(--rojo);
+  text-align: center;
+}
+.divCitas::before,
+.divCitas::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+.divCitas::before {
+  left: -22px;
+  border-width: 24px 22px 0 0;
+  border-color: transparent var(--rojo) transparent transparent;
+}
+.divCitas::after {
+  right: -22px;
+  border-width: 24px 0 0 22px;
+  border-color: transparent transparent transparent var(--rojo);
+}
+.enc.si .divCitas {
+  background: var(--verde);
+}
+.enc.si .divCitas::before {
+  border-right-color: var(--verde);
+}
+.enc.si .divCitas::after {
+  border-left-color: var(--verde);
+}
+.divCitas label {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Tarjetas */
+.card {
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  padding: 16px;
+  background: #fff;
+}
+.card + .card {
+  margin-top: 12px;
+}
+.card h2 {
+  color: var(--azul-txt);
+  font-size: 15px;
+  font-weight: 700;
+}
+.vacio p {
+  margin-top: 6px;
+}
+
+/* Foco: el cupo */
+.hero {
+  text-align: center;
+  background: var(--celeste-bg);
+  border-color: var(--celeste);
+  border-top: 4px solid var(--azul);
+  padding: 18px 16px 16px;
+}
+.hero.ok {
+  border-top-color: var(--verde);
+}
+.hero.mal {
+  border-top-color: var(--rojo);
+}
+.hero-curso {
+  color: var(--texto);
+  font-size: 13px;
+}
+.hero-curso b {
+  color: var(--azul-txt);
+}
+.hero-num {
+  margin-top: 8px;
+  color: var(--azul-txt);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+}
+.hero.ok .hero-num {
+  color: #1f9a73;
+}
+.hero-lbl {
+  margin-top: 4px;
+  color: var(--suave);
+  font-size: 12px;
+}
+.estado {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.estado.ok {
+  background: var(--verde);
+}
+.estado.mal {
+  background: var(--rojo);
+}
+.hero-det {
+  margin-top: 10px;
+  color: var(--suave);
+  font-size: 12px;
+}
+
+/* Secciones: el subrayado azul de los encabezados del portal */
+.sec {
+  margin: 14px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--azul-txt);
+  color: var(--azul-txt);
+  font-size: 13px;
+  font-weight: 700;
+}
+.campos {
+  display: grid;
+  gap: 8px;
+}
+.dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+label {
+  display: block;
+  min-width: 0;
+  color: var(--texto);
+  font-size: 12px;
+  font-weight: 700;
+}
+p {
+  color: var(--texto);
+}
+.sub {
+  margin-top: 6px;
+  color: var(--suave);
+  font-size: 12px;
+}
+.valor {
+  margin-top: 6px;
+  height: 34px;
+  line-height: 34px;
+  color: var(--azul-txt);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+select,
+.when {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-top: 4px;
+  padding: 0 8px;
+  border: 1px solid #b9b9b9;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--texto);
+  font: 400 13px helvetica, Arial, sans-serif;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+select:hover:enabled {
+  border-color: var(--azul-txt);
+}
+
+/* Opciones */
+.opciones {
+  display: grid;
+  gap: 8px;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  font-size: 13px;
+  cursor: pointer;
+}
+.toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--azul);
+  cursor: pointer;
+}
+
+/* Botones */
+button {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--azul);
+  border-radius: 3px;
+  background: var(--azul);
+  color: #fff;
+  font: 700 13px helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+button.principal {
+  height: 44px;
+  font-size: 14px;
+}
+.soft {
+  background: #fff;
+  color: var(--azul);
+}
+button:hover:enabled {
+  filter: brightness(1.15);
+}
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.accion {
+  margin-top: 16px;
+}
+.aviso {
+  margin-bottom: 10px;
+  color: #c0392b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Secundario, en gris para no competir */
+.extra {
+  margin-top: 16px;
+}
+.extra label {
+  margin-top: 12px;
+}
+summary {
+  cursor: pointer;
+  color: var(--suave);
+  font-size: 12px;
+}
+summary:hover {
+  color: var(--azul-txt);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--linea);
+  color: var(--suave);
+}
+.stats small {
+  display: block;
+  font-size: 11px;
+}
+.stats span {
+  color: var(--texto);
+  font-size: 13px;
+}
+.stats > div:nth-child(2) {
+  text-align: center;
+}
+.stats > div:last-child {
+  text-align: right;
+}
+.log {
+  padding: 3px 0;
+  color: var(--suave);
+  font-size: 11px;
+}
+
+select:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--azul-txt);
+  outline-offset: 2px;
+}
+
+/* Panel lateral: una columna fluida que ocupa el alto de la ventana.
+   Orden: cupo → configuración → acción → detalles. */
+.cols {
+  display: flex;
+  flex-direction: column;
+}
+.izq,
+.der {
+  display: contents;
+}
+.izq > .hero {
+  order: 0;
+  margin-bottom: 4px;
+}
+.der > * {
+  order: 1;
+}
+.izq > .accion {
+  order: 2;
+}
+.izq > .stats {
+  order: 3;
+}
+.izq > .extra {
+  order: 4;
+}
+.card + .cols {
+  margin-top: 12px;
+}
+/* En columna angosta la tarjeta del cupo va en horizontal para ahorrar alto */
+@media (max-width: 599px) {
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    align-items: center;
+    text-align: left;
+    padding: 14px 16px;
+  }
+  .hero-num {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: 48px;
+    text-align: center;
+  }
+  .hero-lbl {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    text-align: center;
+    font-size: 11px;
+  }
+  .hero-curso {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+  .estado {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    align-self: start;
+    margin-top: 6px;
+  }
+  .campos .sub {
+    display: none; /* la sede ya aparece en la lista de grupo */
+  }
+  .sec {
+    margin: 12px 0 8px;
+  }
+  .accion {
+    margin-top: 14px;
+  }
+  .stats {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+  .extra {
+    margin-top: 10px;
+  }
+  .hero-det {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 10px;
+  }
+}
+/* Si se ensancha el panel, vuelve a dos columnas */
+@media (min-width: 600px) {
+  .cols {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .izq,
+  .der {
+    display: block;
+  }
+  .der > .sec:first-child {
+    margin-top: 0;
+  }
+  .izq .hero-num {
+    font-size: 60px;
+  }
+}
+
+/* Intervalo libre (1–600 s) */
+.seg {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  margin-top: 4px;
+  border: 1px solid #b9b9b9;
+  border-radius: 3px;
+  background: #fff;
+}
+.seg:focus-within {
+  border-color: var(--azul-txt);
+}
+.seg input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--texto);
+  font: 400 13px helvetica, Arial, sans-serif;
+}
+.seg span {
+  padding-right: 8px;
+  color: var(--suave);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Lista de cursos a intentar */
+.sec small {
+  display: block;
+  margin-top: 2px;
+  color: var(--suave);
+  font-size: 11px;
+  font-weight: 400;
+}
+.lista {
+  max-height: 200px; /* con muchos grupos, scroll solo dentro de la lista */
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: 3px;
+}
+.lista li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--linea);
+}
+.lista li:last-child {
+  border-bottom: 0;
+}
+.lista li.aqui {
+  background: var(--celeste-bg);
+  box-shadow: inset 3px 0 0 var(--azul);
+}
+.lista li.rech .que b,
+.lista li.rech .que small {
+  color: #c0392b;
+}
+.lista .vacia {
+  color: var(--suave);
+  font-size: 12px;
+}
+.lista .ord {
+  width: 18px;
+  color: var(--suave);
+  font-size: 11px;
+  text-align: center;
+}
+.lista .que {
+  flex: 1;
+  min-width: 0;
+}
+.lista .que b {
+  color: var(--azul-txt);
+}
+.lista .que small {
+  display: block;
+  overflow: hidden;
+  color: var(--suave);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lista .cup {
+  min-width: 28px;
+  color: var(--suave);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+}
+.lista .cup.ok {
+  color: #1f9a73;
+}
+.lista .x {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--suave);
+  font-size: 16px;
+  line-height: 1;
+}
+.lista .x:hover {
+  color: #c0392b;
+}
+.agregar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  margin-top: 8px;
+}
+.agregar select {
+  margin: 0;
+}
+.agregar button {
+  width: auto;
+  height: 34px;
+}
+@media (max-width: 599px) {
+  .agregar {
+    grid-template-columns: 1fr auto;
+  }
+  .agregar select:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Aviso del portal copiado de la página */
+.aviso-portal {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #f3b6b8;
+  border-left: 4px solid var(--rojo);
+  border-radius: 3px;
+  background: #fff5f5;
+}
+.aviso-portal b {
+  color: #c0392b;
+  font-size: 12px;
+}
+.aviso-portal p {
+  margin-top: 4px;
+  font-size: 12px;
+}

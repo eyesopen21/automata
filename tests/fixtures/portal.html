@@ -1,0 +1,149 @@
+<!doctype html><meta charset="utf-8" /><title>Simulador local</title>
+<style>
+  img {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+  }
+  td {
+    padding: 5px;
+  }
+</style>
+<button
+  id="imgShowMenu"
+  onclick="document.getElementById('subMConvocatoria').hidden = false"
+>
+  Menú
+</button>
+<button id="subMConvocatoria" hidden>Convocatorias</button>
+<div id="dialogConvocatorias" role="dialog" hidden>
+  <table id="Table_ConvocatoriaEstudiante">
+    <tbody>
+      <tr id="650_374">
+        <td>Verano</td>
+        <td>1</td>
+        <td>Ordinaria</td>
+        <td>14 dic. 2026 08:00</td>
+        <td>14 dic. 2026 16:00</td>
+        <td>
+          <img
+            class="btn_Consultar"
+            src="images/checkgreen.png"
+            title="Seleccionar Convocatoria Activa"
+          />
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div id="lblCitaMatricula">Está en su Cita de Matrícula</div>
+<table>
+  <tbody id="tBodyCursos">
+    <tr id="IC7900">
+      <td><img class="imgAccordion" title="Ver Grupos" /></td>
+      <td class="colCodigo">IC7900</td>
+      <td class="colMateria">Computación y sociedad</td>
+      <td><input id="grupo_IC7900" class="txtGrupoMatriculado" /></td>
+      <td><img id="imgIC7900" class="imghide" /></td>
+    </tr>
+    <tr>
+      <td colspan="5">
+        <div hidden id="divHIC7900">
+          <img class="imgUpdCupo" id="cupoupd_IC7900" title="Actualizar Cupo" />
+          <table>
+            <tbody id="bodyTableHorarios_IC7900"></tbody>
+          </table>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<script>
+  window.renewals = 0;
+  subMConvocatoria.onclick = () => {
+    subMConvocatoria.hidden = true;
+    dialogConvocatorias.hidden = false;
+    const row = document.getElementById("650_374");
+    const copy = row.cloneNode(true);
+    if (mode === "different") copy.id = "651_999";
+    row.replaceWith(copy);
+  };
+  dialogConvocatorias.onclick = (e) => {
+    if (!e.target.matches(".btn_Consultar")) return;
+    window.renewals++;
+    dialogConvocatorias.hidden = true;
+    const old = document.getElementById("IC7900");
+    old.replaceWith(old.cloneNode(true));
+    divHIC7900.hidden = true;
+    document.querySelector(".imgAccordion").onclick = () => {
+      divHIC7900.hidden = false;
+    };
+    if (mode === "renew") {
+      seats = 1;
+      grupo_IC7900.disabled = false;
+    }
+  };
+  window.calls = 0;
+  window.writes = [];
+  window.seats = 0;
+  window.mode = "success";
+  const table = document.querySelector("#bodyTableHorarios_IC7900");
+  for (const g of ["49", "50"]) {
+    const row = table.insertRow();
+    row.innerHTML =
+      '<td class="colHoSede">San Carlos</td><td class="colHoGrupo center">' +
+      g +
+      '</td><td class="colHoCupo"><span id="cupoIC7900' +
+      g +
+      '">9</span></td><td class="colHoReservado">No</td><td class="colHoEstado">Virtual</td><td class="colHoMatricular"><img id="IC7900_' +
+      g +
+      '" title="Matricular" src="images/notregistered.png" class="cBtnMat_IC7900 imgMatriculaGrupo cImgDesMatriculado"></td>';
+    row.querySelector("img").onclick = function () {
+      writes.push(g);
+      if (mode === "unknown") return;
+      if (mode === "dialog") {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div class="ui-dialog">Otra sede</div>',
+        );
+        return;
+      }
+      if (mode === "sede") {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div class="ui-dialog"><div id="dialogOtraSede" title="Curso en otra sede"><div>Esta solicitando matrícula en un curso distinto la sede de su plan de estudios. ¿Desea continuar con la matricula del curso?</div></div><div class="ui-dialog-buttonpane"><button>Sí</button><button>No</button></div></div>',
+        );
+        const box = document.querySelector(".ui-dialog:last-child");
+        const img = this;
+        box.querySelector("button").onclick = () => {
+          box.remove();
+          grupo_IC7900.value = g;
+          imgIC7900.className = "ccmat";
+          img.classList.replace("cImgDesMatriculado", "cImgMatriculado");
+        };
+        box.querySelectorAll("button")[1].onclick = () => box.remove();
+        return;
+      }
+      if (mode === "lost" || mode === "clash") {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="dialogErrorIC7900" class="ui-dialog"><button class="cCerrar">Cerrar</button><div class="cuerpoError"><ul><li>' +
+            (mode === "lost" ? "Sin cupo" : "Choque de horario") +
+            "</li></ul></div></div>",
+        );
+        document.querySelector(".cCerrar").onclick = () =>
+          document.querySelector(".ui-dialog").remove();
+        return;
+      }
+      grupo_IC7900.value = g;
+      imgIC7900.className = "ccmat";
+      this.classList.replace("cImgDesMatriculado", "cImgMatriculado");
+    };
+  }
+  document.querySelector(".imgAccordion").onclick = () =>
+    (divHIC7900.hidden = false);
+  cupoupd_IC7900.onclick = () => {
+    calls++;
+    if (mode !== "timeout") cupoIC790050.textContent = seats;
+  };
+</script>
